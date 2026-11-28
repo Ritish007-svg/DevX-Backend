@@ -45,7 +45,7 @@ connect().then(()=>
 {
   console.log("Database is connected!!!!!");
   
-main.listen(3213,()=>
+main.listen(process.env.PORT || 3213,()=>
 {
   console.log("Hello from the server!!!!");
 })
