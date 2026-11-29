@@ -23,6 +23,12 @@ main.use(
 main.use(express.json());
 main.use(cookieParser());
 
+// Tiny route that only answers "ok", so the website can check the server is awake
+main.get("/health", (req, res) => {
+  // Reply with a short plain answer without touching the database
+  res.send("ok");
+});
+
 
 
 const authRouter=require("./Routes/auth");
