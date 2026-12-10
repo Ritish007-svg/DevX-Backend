@@ -2,9 +2,7 @@ const express=require('express')
 const connectionReq=express.Router();
 const {cookieChecker}=require("../../MiddleWares/JWTcookie");
 const connection=require("../models/connectionreq");
-const { run: sendEmail } = require("../helpers/sendEmail");
-// New: imports the function that builds the verification email
-const { verificationEmail } = require("../helpers/emailTemplate");
+
 
 const {User}=require("../models/users");
 //sendingConnectionReq
@@ -15,26 +13,7 @@ res.send(user.firstName+" sent the connection request!!!!")
 })
 
 
-// New: temporary test route that sends one email to your verified address
 
-  connectionReq.get("/email/test", async (req, res) => {
-  // New: catches AWS errors so they show up as a message instead of crashing the route
-  try {
-    // New: builds the email using a fake code and the logged-in user's first name
-    const content = verificationEmail({ name: "Ritish", code: "123456" });
-    // New: sends to your verified sender address, because in sandbox mode the receiver must be verified too
-    const result = await sendEmail(process.env.SES_FROM_EMAIL, content);
-    // New: run returns rejected-email errors instead of throwing them, so we check for that here
-    if (result instanceof Error) {
-      return res.status(500).send("SES rejected: " + result.message);
-    }
-    // New: confirms that AWS accepted the email
-    res.send("Email sent, check your inbox");
-  } catch (err) {
-    // New: shows any other error, like a wrong key or region
-    res.status(500).send("Error: " + err.message);
-  }
-});
 
 
 

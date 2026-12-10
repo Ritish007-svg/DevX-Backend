@@ -28,7 +28,6 @@ authRouter.post("/signup",async(req,res)=>
 
     const savedUser=await user.save();
 
-    console.log("saved isEmailVerified:", savedUser.isEmailVerified);
 
    const content=verificationEmail({ name: savedUser.firstName, code });
     
