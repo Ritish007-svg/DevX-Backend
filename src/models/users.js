@@ -88,6 +88,25 @@ const userSchema=new mongoose.Schema({
       validator:(arr)=>arr.length<=10,
       message:"Max skills upto 10"
     }
+  },
+
+  isEmailVerified:{
+    type:Boolean,
+    default:false
+  },
+  
+    // New: stores the hashed 6-digit code, never the plain code
+  emailCodeHash:{
+    type:String,
+    // New: hides this field from normal queries so it never leaks into API responses
+    select:false
+  },
+
+  // New: stores the time when the code stops working
+  emailCodeExpires:{
+    type:Date,
+    // New: hides this field from normal queries too
+    select:false
   }
 },
 {
