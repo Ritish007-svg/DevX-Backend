@@ -39,6 +39,23 @@ const checkConnection=await connection.findOne({
   ]
 });
 
+// An "Ignored" swipe expires after 7 days (see /users/feed), so the user shows up
+// again. Let the same person swipe again: refresh the record (and its updatedAt)
+// instead of rejecting it, otherwise the old record never gets a new date and the
+// user keeps reappearing forever.
+if(checkConnection
+  && checkConnection.status==="Ignored"
+  && String(checkConnection.fromUser)===String(fromUserId))
+{
+  checkConnection.status=status;
+  checkConnection.updatedAt=new Date();
+  const updated=await checkConnection.save({timestamps:false});
+  return res.json({
+    message:`${req.userdata.firstName} is ${status} in ${toUserId}`,
+    data:updated
+  })
+}
+
 if(checkConnection)
 {
   return res.status(404).send("Connection link already exists between the users!!!!")
