@@ -3,7 +3,7 @@ const express=require('express');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
 require("dotenv").config();
-
+require('./helpers/cronJobs');
 
 const main=express();
 
@@ -36,6 +36,7 @@ const reqRouter=require("./Routes/requests");
 const userProfileRouter=require("./Routes/userProfile");
 const passwordRouter=require("./Routes/Passwords");
 const userRouter=require("./Routes/userRoutes");
+const cronRouter = require("./Routes/cron");
 
 
 main.use("/",authRouter);
@@ -43,6 +44,7 @@ main.use("/",reqRouter);
 main.use("/",userProfileRouter);
 main.use("/",passwordRouter);
 main.use("/",userRouter);
+main.use("/", cronRouter);
 
 // TEMPORARY: prints the connection string with the password hidden, delete it after checking
 // TEMPORARY: prints only the variable names that start with MONGO or JWT, delete it after checking
