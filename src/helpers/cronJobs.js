@@ -5,16 +5,9 @@ const {run:sendEmail}=require("./sendEmail")
 const { buildDigestEmail } = require("./digestEmail");
 const sendDailyDigest=async ()=>
 {
-  //send emails to users who have got connection requests the previous day 
   try{
     const pendingRequests=await ConnectionModel.find({
       status:"Interested",
-      createdAt:{
-       
-        $gte: startOfDay(subDays(new Date(), 1)),
-
-        $lte: endOfDay(subDays(new Date(), 1))
-      }
     }).populate("fromUser toUser")
 
     // 4 requests come to the same toUser. The loop runs once, not 4 times. This is exactly what the Set is for.
