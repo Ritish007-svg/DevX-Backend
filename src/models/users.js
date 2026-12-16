@@ -119,7 +119,7 @@ userSchema.methods.getJWT=async function()
   const user=this;
   
   // CHANGED: signs the token with the secret from .env instead of the old key written in the code
-const token=jwt.sign({_id:user._id},process.env.JWT_SECRET,{expiresIn:"1d"});
+const token=jwt.sign({_id:user._id},process.env.JWT_SECRET,{expiresIn:"7d"});
     return token;
 }
 
